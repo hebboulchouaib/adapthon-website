@@ -1,311 +1,452 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Adapthon | 7-Day Relay Challenge by Micro Club</title>
-  <meta name="description" content="Adapthon is a 7-day online programming competition by Micro Club. Build a project, hand it over, then take over another team's work.">
+  <meta name="description"
+    content="Adapthon is a 7-day online programming competition by Micro Club. Build a project, hand it over, then take over another team's work.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="assets/mark.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oxanium:wght@500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oxanium:wght@500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      var theme = 'dark';
+      try {theme = localStorage.getItem('adapthon-theme') || 'dark';} catch (e) { }
+      document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+    })();
+  </script>
 </head>
+
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
-    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c4 0 5.5 10 9.5 10H21M3 17h3.5c1.4 0 2.5-.8 3.4-2M21 7h-5c-1.4 0-2.5.8-3.4 2M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
-    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-4 3.6-9.5 5.4"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.3 4.5 2.2 4.5 5.3"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
-    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"/></symbol>
-    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8.5h3V4.5h-3a4 4 0 00-4 4V11H7v4h3v6h4v-6h3l.8-4H14V9c0-.3.3-.5.6-.5z"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-3.8a2.2 2.2 0 014.4 0V17M12 10.5V17"/></symbol>
-  </defs>
-</svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+      </symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24">
+        <path
+          d="M3 7h3.5c4 0 5.5 10 9.5 10H21M3 17h3.5c1.4 0 2.5-.8 3.4-2M21 7h-5c-1.4 0-2.5.8-3.4 2M18 4l3 3-3 3M18 14l3 3-3 3" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6z" />
+        <path d="M8.5 12l2.5 2.5 4.5-5" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" />
+        <path d="M14 3v5h5M9 13h6M9 17h6" />
+      </symbol>
+      <symbol id="i-branch" viewBox="0 0 24 24">
+        <circle cx="6" cy="5" r="2.2" />
+        <circle cx="6" cy="19" r="2.2" />
+        <circle cx="18" cy="9" r="2.2" />
+        <path d="M6 7.2v9.6M18 11.2c0 4-4 3.6-9.5 5.4" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
+        <circle cx="17.5" cy="9" r="2.5" />
+        <path d="M17 14.2c2.6.3 4.5 2.2 4.5 5.3" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" />
+      </symbol>
+      <symbol id="i-award" viewBox="0 0 24 24">
+        <circle cx="12" cy="9" r="5.5" />
+        <path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M3 7l9 6 9-6" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="M6 9l6 6 6-6" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" />
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.4" cy="6.6" r=".7" fill="currentColor" />
+      </symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24">
+        <path d="M14 8.5h3V4.5h-3a4 4 0 00-4 4V11H7v4h3v6h4v-6h3l.8-4H14V9c0-.3.3-.5.6-.5z" />
+      </symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M8 10.5V17M8 7.5v.01M12 17v-3.8a2.2 2.2 0 014.4 0V17M12 10.5V17" />
+      </symbol>
+    </defs>
+  </svg>
 
-<header class="site-header" id="top">
-  <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Adapthon, back to top">
-      <img src="assets/logo.png" alt="Adapthon" width="167" height="30">
-    </a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#idea">The idea</a>
-      <a href="#how">How it works</a>
-      <a href="#schedule">Schedule</a>
-      <a href="#rules">Fair play</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn btn--sm" href="#register" data-register>Register</a>
-    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
+  <header class="site-header" id="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Adapthon, back to top">
+        <img class="logo--dark" src="assets/logo.png" alt="Adapthon" width="167" height="30">
+        <img class="logo--light" src="assets/logo-light.png" alt="" width="167" height="30">
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#idea">The idea</a>
+        <a href="#how">How it works</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#rules">Fair play</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+        <svg class="i i-sun">
+          <use href="#i-sun" />
+        </svg>
+        <svg class="i i-moon">
+          <use href="#i-moon" />
+        </svg>
+      </button>
+      <a class="btn btn--sm" href="#register" data-register>Register</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
 
-<main>
+  <main>
 
-  <section class="hero">
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <p class="eyebrow">Micro Club presents &middot; Online &middot; 7 days</p>
-        <h1>Someone else&rsquo;s code.<br><span>Your deadline.</span></h1>
-        <p class="lead">Adapthon is a programming competition that runs for seven days. You build your part of a project, hand it over, then take over another team&rsquo;s work and make it better.</p>
-        <div class="actions">
-          <a class="btn" href="#register" data-register>Register your team <svg class="i"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn--ghost" href="#how">See how it works</a>
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Micro Club presents &middot; Online &middot; 7 days</p>
+          <h1>Someone else&rsquo;s code.<br><span>Your deadline.</span></h1>
+          <p class="lead">Adapthon is a programming competition that runs for seven days. You build your part of a
+            project, hand it over, then take over another team&rsquo;s work and make it better.</p>
+          <div class="actions">
+            <a class="btn" href="#register" data-register>Register your team <svg class="i">
+                <use href="#i-arrow" />
+              </svg></a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+
+          <div class="countdown" id="countdown">
+            <p class="countdown__label" id="cd-label">Dates announced soon</p>
+            <div class="countdown__grid" id="cd-grid" hidden>
+              <div><span class="num" data-unit="days">00</span><span class="unit">days</span></div>
+              <div><span class="num" data-unit="hours">00</span><span class="unit">hours</span></div>
+              <div><span class="num" data-unit="minutes">00</span><span class="unit">min</span></div>
+              <div><span class="num" data-unit="seconds">00</span><span class="unit">sec</span></div>
+            </div>
+          </div>
         </div>
 
-        <div class="countdown" id="countdown">
-          <p class="countdown__label" id="cd-label">Dates announced soon</p>
-          <div class="countdown__grid" id="cd-grid" hidden>
-            <div><span class="num" data-unit="days">00</span><span class="unit">days</span></div>
-            <div><span class="num" data-unit="hours">00</span><span class="unit">hours</span></div>
-            <div><span class="num" data-unit="minutes">00</span><span class="unit">min</span></div>
-            <div><span class="num" data-unit="seconds">00</span><span class="unit">sec</span></div>
+        <div class="relay" aria-hidden="true">
+          <div class="relay__stage">
+            <div class="blk blk--a">
+              <div class="blk__top"><span>Team 04</span><span>repo</span></div>
+              <div class="blk__lines"><i style="width:72%"></i><i style="width:46%"></i><i style="width:60%"></i></div>
+            </div>
+            <div class="blk blk--b">
+              <div class="blk__top"><span>Team 09</span><span>repo</span></div>
+              <div class="blk__lines"><i style="width:55%"></i><i style="width:78%"></i><i style="width:38%"></i></div>
+            </div>
+          </div>
+          <p class="relay__cap">
+            <span class="cap cap--1">Phase 1: your own code</span>
+            <span class="cap cap--2">Phase 2: someone else&rsquo;s</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Event at a glance">
+      <div class="wrap stats__grid">
+        <div><strong>7</strong><span>days</span></div>
+        <div><strong>2</strong><span>phases</span></div>
+        <div><strong>5</strong><span>students per team</span></div>
+        <div><strong>100%</strong><span>online</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="idea">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="kicker">The idea</p>
+          <h2>Writing code is only half the job.</h2>
+        </div>
+        <div class="reveal">
+          <p class="big">At work you rarely start with an empty folder. You open a project someone else wrote, figure
+            out how it runs, find what is broken and push it forward.</p>
+          <p>Adapthon puts you in exactly that position and scores you on it. Building well matters, and so does being
+            able to pick up what another team left behind.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="how">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="kicker">How it works</p>
+          <h2>Build it. Hand it over. Inherit another one.</h2>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step__no">01</span>
+            <p class="step__when">Days 1 to 3</p>
+            <h3>Build</h3>
+            <p>Every team gets the same brief from a client and builds the same part of the project. You finish by
+              writing the handover: a README, setup steps, architecture notes and known issues.</p>
+          </article>
+          <article class="step step--mid reveal">
+            <span class="step__no">02</span>
+            <p class="step__when">Day 4</p>
+            <h3>Review</h3>
+            <p>The jury goes through every project against a published checklist. Teams that did not finish the required
+              work are out. The others move on to the relay.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step__no">03</span>
+            <p class="step__when">Days 5 to 7</p>
+            <h3>Inherit</h3>
+            <p>The jury draws projects at random. Your team receives another team&rsquo;s work, gets it running, fixes
+              it, extends it, and presents what it changed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="kicker">Schedule</p>
+          <h2>Seven days, hour by hour.</h2>
+          <p class="note">Pick a day. Times are Algiers time.</p>
+        </div>
+
+        <div class="explorer reveal">
+          <div class="track" role="tablist" aria-label="Event days">
+            <button class="day" role="tab" data-day="1" data-phase="build" aria-selected="true" id="tab-1"
+              aria-controls="day-panel"><span>Day</span><b>1</b><em>Build</em></button>
+            <button class="day" role="tab" data-day="2" data-phase="build" aria-selected="false" id="tab-2"
+              aria-controls="day-panel" tabindex="-1"><span>Day</span><b>2</b><em>Build</em></button>
+            <button class="day" role="tab" data-day="3" data-phase="build" aria-selected="false" id="tab-3"
+              aria-controls="day-panel" tabindex="-1"><span>Day</span><b>3</b><em>Build</em></button>
+            <button class="day" role="tab" data-day="4" data-phase="review" aria-selected="false" id="tab-4"
+              aria-controls="day-panel" tabindex="-1"><span>Day</span><b>4</b><em>Review</em></button>
+            <button class="day" role="tab" data-day="5" data-phase="inherit" aria-selected="false" id="tab-5"
+              aria-controls="day-panel" tabindex="-1"><span>Day</span><b>5</b><em>Inherit</em></button>
+            <button class="day" role="tab" data-day="6" data-phase="inherit" aria-selected="false" id="tab-6"
+              aria-controls="day-panel" tabindex="-1"><span>Day</span><b>6</b><em>Inherit</em></button>
+            <button class="day" role="tab" data-day="7" data-phase="inherit" aria-selected="false" id="tab-7"
+              aria-controls="day-panel" tabindex="-1"><span>Day</span><b>7</b><em>Final</em></button>
+          </div>
+
+          <div class="panel" id="day-panel" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+            <div class="panel__intro">
+              <p class="panel__phase" id="panel-phase"></p>
+              <h3 id="panel-title"></h3>
+              <p id="panel-text"></p>
+            </div>
+            <ul class="slots" id="panel-slots"></ul>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="relay" aria-hidden="true">
-        <div class="relay__stage">
-          <div class="blk blk--a">
-            <div class="blk__top"><span>Team 04</span><span>repo</span></div>
-            <div class="blk__lines"><i style="width:72%"></i><i style="width:46%"></i><i style="width:60%"></i></div>
+    <section class="section section--tint" id="rules">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="kicker">Fair play</p>
+          <h2>The same chances for every team.</h2>
+        </div>
+        <div class="rules">
+          <div class="rule reveal">
+            <svg class="i">
+              <use href="#i-file" />
+            </svg>
+            <h3>One brief for everyone</h3>
+            <p>All teams build the same part of the same project, so results can be compared.</p>
           </div>
-          <div class="blk blk--b">
-            <div class="blk__top"><span>Team 09</span><span>repo</span></div>
-            <div class="blk__lines"><i style="width:55%"></i><i style="width:78%"></i><i style="width:38%"></i></div>
+          <div class="rule reveal">
+            <svg class="i">
+              <use href="#i-shuffle" />
+            </svg>
+            <h3>Projects drawn at random</h3>
+            <p>The jury assigns the projects. You never get your own, and you do not choose.</p>
+          </div>
+          <div class="rule reveal">
+            <svg class="i">
+              <use href="#i-branch" />
+            </svg>
+            <h3>Git history on record</h3>
+            <p>Every project lives in a repository with a visible history, so everyone can see who did what.</p>
+          </div>
+          <div class="rule reveal">
+            <svg class="i">
+              <use href="#i-list" />
+            </svg>
+            <h3>Published criteria</h3>
+            <p>The checklist used on Day 4 is shared before the event starts. No surprises.</p>
           </div>
         </div>
-        <p class="relay__cap">
-          <span class="cap cap--1">Phase 1: your own code</span>
-          <span class="cap cap--2">Phase 2: someone else&rsquo;s</span>
-        </p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="stats" aria-label="Event at a glance">
-    <div class="wrap stats__grid">
-      <div><strong>7</strong><span>days</span></div>
-      <div><strong>2</strong><span>phases</span></div>
-      <div><strong>5</strong><span>students per team</span></div>
-      <div><strong>100%</strong><span>online</span></div>
-    </div>
-  </section>
-
-  <section class="section" id="idea">
-    <div class="wrap split">
-      <div class="reveal">
-        <p class="kicker">The idea</p>
-        <h2>Writing code is only half the job.</h2>
-      </div>
-      <div class="reveal">
-        <p class="big">At work you rarely start with an empty folder. You open a project someone else wrote, figure out how it runs, find what is broken and push it forward.</p>
-        <p>Adapthon puts you in exactly that position and scores you on it. Building well matters, and so does being able to pick up what another team left behind.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tint" id="how">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker">How it works</p>
-        <h2>Build it. Hand it over. Inherit another one.</h2>
-      </div>
-      <div class="steps">
-        <article class="step reveal">
-          <span class="step__no">01</span>
-          <p class="step__when">Days 1 to 3</p>
-          <h3>Build</h3>
-          <p>Every team gets the same brief from a client and builds the same part of the project. You finish by writing the handover: a README, setup steps, architecture notes and known issues.</p>
-        </article>
-        <article class="step step--mid reveal">
-          <span class="step__no">02</span>
-          <p class="step__when">Day 4</p>
-          <h3>Review</h3>
-          <p>The jury goes through every project against a published checklist. Teams that did not finish the required work are out. The others move on to the relay.</p>
-        </article>
-        <article class="step reveal">
-          <span class="step__no">03</span>
-          <p class="step__when">Days 5 to 7</p>
-          <h3>Inherit</h3>
-          <p>The jury draws projects at random. Your team receives another team&rsquo;s work, gets it running, fixes it, extends it, and presents what it changed.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="schedule">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker">Schedule</p>
-        <h2>Seven days, hour by hour.</h2>
-        <p class="note">Pick a day. Times are Algiers time.</p>
-      </div>
-
-      <div class="explorer reveal">
-        <div class="track" role="tablist" aria-label="Event days">
-          <button class="day" role="tab" data-day="1" data-phase="build"  aria-selected="true"  id="tab-1" aria-controls="day-panel"><span>Day</span><b>1</b><em>Build</em></button>
-          <button class="day" role="tab" data-day="2" data-phase="build"  aria-selected="false" id="tab-2" aria-controls="day-panel" tabindex="-1"><span>Day</span><b>2</b><em>Build</em></button>
-          <button class="day" role="tab" data-day="3" data-phase="build"  aria-selected="false" id="tab-3" aria-controls="day-panel" tabindex="-1"><span>Day</span><b>3</b><em>Build</em></button>
-          <button class="day" role="tab" data-day="4" data-phase="review" aria-selected="false" id="tab-4" aria-controls="day-panel" tabindex="-1"><span>Day</span><b>4</b><em>Review</em></button>
-          <button class="day" role="tab" data-day="5" data-phase="inherit" aria-selected="false" id="tab-5" aria-controls="day-panel" tabindex="-1"><span>Day</span><b>5</b><em>Inherit</em></button>
-          <button class="day" role="tab" data-day="6" data-phase="inherit" aria-selected="false" id="tab-6" aria-controls="day-panel" tabindex="-1"><span>Day</span><b>6</b><em>Inherit</em></button>
-          <button class="day" role="tab" data-day="7" data-phase="inherit" aria-selected="false" id="tab-7" aria-controls="day-panel" tabindex="-1"><span>Day</span><b>7</b><em>Final</em></button>
+    <section class="section" id="who">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="kicker">Who it&rsquo;s for</p>
+          <h2>Students who can code and want to prove it.</h2>
         </div>
+        <ul class="facts reveal">
+          <li><svg class="i">
+              <use href="#i-code" />
+            </svg><span>Web, mobile or back-end, if you can program you can take part.</span></li>
+          <li><svg class="i">
+              <use href="#i-users" />
+            </svg><span>Teams of 5 students.</span></li>
+          <li><svg class="i">
+              <use href="#i-globe" />
+            </svg><span>Fully online on Discord, from wherever you study.</span></li>
+          <li><svg class="i">
+              <use href="#i-shield" />
+            </svg><span>Mentors are there for technical questions.</span></li>
+          <li><svg class="i">
+              <use href="#i-award" />
+            </svg><span>Every participant receives a reward at the end.</span></li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="panel" id="day-panel" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
-          <div class="panel__intro">
-            <p class="panel__phase" id="panel-phase"></p>
-            <h3 id="panel-title"></h3>
-            <p id="panel-text"></p>
-          </div>
-          <ul class="slots" id="panel-slots"></ul>
+    <section class="section section--tint" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="head reveal">
+          <p class="kicker">FAQ</p>
+          <h2>Questions people ask.</h2>
+        </div>
+        <div class="faq reveal">
+          <details open>
+            <summary>Do I need a team? <svg class="i">
+                <use href="#i-chevron" />
+              </svg></summary>
+            <p>Yes. Teams are made of 5 students, and roles are sorted out on the first day during the team formation
+              session.</p>
+          </details>
+          <details>
+            <summary>Is it fully online? <svg class="i">
+                <use href="#i-chevron" />
+              </svg></summary>
+            <p>Yes. Everything runs online on Discord, from the briefing to the final presentations.</p>
+          </details>
+          <details>
+            <summary>What if my team does not pass Day 4? <svg class="i">
+                <use href="#i-chevron" />
+              </svg></summary>
+            <p>Teams that did not finish the work asked for in Phase 1 do not continue to Phase 2. Every participant
+              still gets a reward for taking part.</p>
+          </details>
+          <details>
+            <summary>What if I inherit code I can&rsquo;t run? <svg class="i">
+                <use href="#i-chevron" />
+              </svg></summary>
+            <p>That is what the handover is for. Each team hands over a README, setup steps, architecture notes and
+              known issues. If you are still stuck, mentors can help with technical questions.</p>
+          </details>
+          <details>
+            <summary>Can I use AI tools? <svg class="i">
+                <use href="#i-chevron" />
+              </svg></summary>
+            <p>The rules on this are the same for every team and are published before the event starts.</p>
+          </details>
+          <details>
+            <summary>When does it start, and how do I register? <svg class="i">
+                <use href="#i-chevron" />
+              </svg></summary>
+            <p>Dates and registration will be announced soon. Follow Micro Club on Instagram and Facebook so you do not
+              miss it.</p>
+          </details>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section--tint" id="rules">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker">Fair play</p>
-        <h2>The same chances for every team.</h2>
+    <section class="cta" id="register">
+      <div class="wrap cta__box reveal">
+        <div>
+          <h2>Registration opens soon.</h2>
+          <p>Get a team of five together. We will announce the dates and the registration link on Micro Club&rsquo;s
+            channels.</p>
+        </div>
+        <a class="btn" href="https://www.instagram.com/microclub_usthb/" target="_blank" rel="noopener">Follow Micro
+          Club <svg class="i">
+            <use href="#i-arrow" />
+          </svg></a>
       </div>
-      <div class="rules">
-        <div class="rule reveal">
-          <svg class="i"><use href="#i-file"/></svg>
-          <h3>One brief for everyone</h3>
-          <p>All teams build the same part of the same project, so results can be compared.</p>
-        </div>
-        <div class="rule reveal">
-          <svg class="i"><use href="#i-shuffle"/></svg>
-          <h3>Projects drawn at random</h3>
-          <p>The jury assigns the projects. You never get your own, and you do not choose.</p>
-        </div>
-        <div class="rule reveal">
-          <svg class="i"><use href="#i-branch"/></svg>
-          <h3>Git history on record</h3>
-          <p>Every project lives in a repository with a visible history, so everyone can see who did what.</p>
-        </div>
-        <div class="rule reveal">
-          <svg class="i"><use href="#i-list"/></svg>
-          <h3>Published criteria</h3>
-          <p>The checklist used on Day 4 is shared before the event starts. No surprises.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="who">
-    <div class="wrap split">
-      <div class="reveal">
-        <p class="kicker">Who it&rsquo;s for</p>
-        <h2>Students who can code and want to prove it.</h2>
-      </div>
-      <ul class="facts reveal">
-        <li><svg class="i"><use href="#i-code"/></svg><span>Web, mobile or back-end, if you can program you can take part.</span></li>
-        <li><svg class="i"><use href="#i-users"/></svg><span>Teams of 5 students.</span></li>
-        <li><svg class="i"><use href="#i-globe"/></svg><span>Fully online on Discord, from wherever you study.</span></li>
-        <li><svg class="i"><use href="#i-shield"/></svg><span>Mentors are there for technical questions.</span></li>
-        <li><svg class="i"><use href="#i-award"/></svg><span>Every participant receives a reward at the end.</span></li>
-      </ul>
-    </div>
-  </section>
+  </main>
 
-  <section class="section section--tint" id="faq">
-    <div class="wrap faq-wrap">
-      <div class="head reveal">
-        <p class="kicker">FAQ</p>
-        <h2>Questions people ask.</h2>
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <img class="logo--dark" src="assets/logo.png" alt="Adapthon" width="167" height="30">
+        <img class="logo--light" src="assets/logo-light.png" alt="" width="167" height="30">
+        <p>A 7-day relay challenge organized by Micro Club, the first university scientific club in Algeria, founded in
+          1985 at USTHB.</p>
       </div>
-      <div class="faq reveal">
-        <details open>
-          <summary>Do I need a team? <svg class="i"><use href="#i-chevron"/></svg></summary>
-          <p>It's not mandatory, but we recommend it. A team of 5 you already know works best. If you're alone, we'll place you in a team on day 1</p>
-        </details>
-        <details>
-          <summary>Is it fully online? <svg class="i"><use href="#i-chevron"/></svg></summary>
-          <p>Yes. Everything runs online on Discord, from the briefing to the final presentations.</p>
-        </details>
-        <details>
-          <summary>What if my team does not pass Day 4? <svg class="i"><use href="#i-chevron"/></svg></summary>
-          <p>Teams that did not finish the work asked for in Phase 1 do not continue to Phase 2. Every participant still gets a reward for taking part.</p>
-        </details>
-        <details>
-          <summary>What if I inherit code I can&rsquo;t run? <svg class="i"><use href="#i-chevron"/></svg></summary>
-          <p>That is what the handover is for. Each team hands over a README, setup steps, architecture notes and known issues. If you are still stuck, mentors can help with technical questions.</p>
-        </details>
-        <details>
-          <summary>Can I use AI tools? <svg class="i"><use href="#i-chevron"/></svg></summary>
-          <p>The rules on this are the same for every team and are published before the event starts.</p>
-        </details>
-        <details>
-          <summary>When does it start, and how do I register? <svg class="i"><use href="#i-chevron"/></svg></summary>
-          <p>Dates and registration will be announced soon. Follow Micro Club on Instagram and Facebook so you do not miss it.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta" id="register">
-    <div class="wrap cta__box reveal">
       <div>
-        <h2>Registration opens soon.</h2>
-        <p>Get a team of five together. We will announce the dates and the registration link on Micro Club&rsquo;s channels.</p>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#idea">The idea</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
       </div>
-      <a class="btn" href="https://www.instagram.com/microclub_usthb/" target="_blank" rel="noopener">Follow Micro Club <svg class="i"><use href="#i-arrow"/></svg></a>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <div class="wrap footer__grid">
-    <div class="footer__brand">
-      <img src="assets/logo.png" alt="Adapthon" width="167" height="30">
-      <p>A 7-day relay challenge organized by Micro Club, the first university scientific club in Algeria, founded in 1985 at USTHB.</p>
-    </div>
-    <div>
-      <h4>Explore</h4>
-      <ul>
-        <li><a href="#idea">The idea</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#schedule">Schedule</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <ul>
-        <li><a class="with-icon" href="mailto:microclub.contact@gmail.com"><svg class="i"><use href="#i-mail"/></svg>microclub.contact@gmail.com</a></li>
-        <li><a href="https://www.microclub.info/" target="_blank" rel="noopener">microclub.info</a></li>
-      </ul>
-      <div class="social">
-        <a href="https://www.instagram.com/microclub_usthb/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i"><use href="#i-instagram"/></svg></a>
-        <a href="https://www.facebook.com/Micro.Club.USTHB" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i"><use href="#i-facebook"/></svg></a>
-        <a href="https://www.linkedin.com/company/micro-club-usthb-85/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i"><use href="#i-linkedin"/></svg></a>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a class="with-icon" href="mailto:microclub.contact@gmail.com"><svg class="i">
+                <use href="#i-mail" />
+              </svg>microclub.contact@gmail.com</a></li>
+          <li><a href="https://www.microclub.info/" target="_blank" rel="noopener">microclub.info</a></li>
+        </ul>
+        <div class="social">
+          <a href="https://www.instagram.com/microclub_usthb/" target="_blank" rel="noopener"
+            aria-label="Instagram"><svg class="i">
+              <use href="#i-instagram" />
+            </svg></a>
+          <a href="https://www.facebook.com/Micro.Club.USTHB" target="_blank" rel="noopener" aria-label="Facebook"><svg
+              class="i">
+              <use href="#i-facebook" />
+            </svg></a>
+          <a href="https://www.linkedin.com/company/micro-club-usthb-85/" target="_blank" rel="noopener"
+            aria-label="LinkedIn"><svg class="i">
+              <use href="#i-linkedin" />
+            </svg></a>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="wrap footer__base">
-    <p>&copy; <span id="year">2027</span> Micro Club. All rights reserved.</p>
-  </div>
-</footer>
+    <div class="wrap footer__base">
+      <p>&copy; <span id="year">2027</span> Micro Club. All rights reserved.</p>
+    </div>
+  </footer>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>
