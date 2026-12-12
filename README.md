@@ -68,13 +68,3 @@ The site works on any static host. For GitHub Pages: open the repository setting
 ## Browser support
 
 Recent versions of Chrome, Firefox, Safari and Edge. The layout adapts down to phone screens. Animations are turned off for visitors who have reduced motion enabled.
-
-## Contact
-
-Micro Club, USTHB
-
-- Email: microclub.contact@gmail.com
-- Instagram: [@microclub_usthb](https://www.instagram.com/microclub_usthb/)
-- Facebook: [Micro Club - USTHB](https://www.facebook.com/Micro.Club.USTHB)
-- LinkedIn: [Micro Club USTHB](https://www.linkedin.com/company/micro-club-usthb-85/)
-- Website: [microclub.info](https://www.microclub.info/)
