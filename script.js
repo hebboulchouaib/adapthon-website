@@ -99,6 +99,25 @@ const DAYS = {
   }
 };
 
+const root = document.documentElement;
+const themeToggle = document.querySelector('.theme-toggle');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const THEME_COLORS = { dark: '#000000', light: '#f3ecdf' };
+
+function applyTheme(theme) {
+  root.setAttribute('data-theme', theme);
+  themeToggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  if (themeMeta) themeMeta.setAttribute('content', THEME_COLORS[theme]);
+}
+
+applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+themeToggle.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  try { localStorage.setItem('adapthon-theme', next); } catch (e) {}
+});
+
 const header = document.querySelector('.site-header');
 const burger = document.querySelector('.burger');
 const nav = document.getElementById('nav');
